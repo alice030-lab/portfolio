@@ -9,9 +9,9 @@ const categories = localize(categoriesZh, lang);
 const L = (p: string) => href(lang, p);
 const ui = {
   zh: { title: "作品 — Alice Office", eyebrow: "— 作品集", lead: "分類整理的作品集，依主題切換瀏覽。", pieces: "件", piece: "件", openSite: "連到網站查看 ↗", back: "← 返回 作品理念", approach: "作品理念", emptyA: "這件作品的詳細思考還沒整理上來。歡迎直接", emptyLink: "聊聊看", emptyB: "。",
-    nextHint: "繼續往下滑，接著看", expandPages: "展開全部 {n} 頁 ↓", collapsePages: "收合 ↑", expand: "展開完整長圖 ↓", collapse: "收合長圖 ↑", casesName: "包裝設計", casesDesc: "需要完整脈絡說明的長篇案例。", casesPhi: "包裝設計需要從結構、平面到插畫一次完成 — 在貨架上、手中、與手機螢幕上都站得住的產品而做。\n\n擅長處理在地品牌、文創、農特產類案件，強調誠實傳達產品本身，不過度包裝成文創樣板。" },
+    nextHint: "繼續往下滑，接著看", expandPages: "展開全部 {n} 頁 ↓", collapsePages: "收合 ↑", before: "修改前", after: "修改後", beforeSub: "初版", afterSub: "現行版", compare: "切換修改前後", expand: "展開完整長圖 ↓", collapse: "收合長圖 ↑", casesName: "包裝設計", casesDesc: "需要完整脈絡說明的長篇案例。", casesPhi: "包裝設計需要從結構、平面到插畫一次完成 — 在貨架上、手中、與手機螢幕上都站得住的產品而做。\n\n擅長處理在地品牌、文創、農特產類案件，強調誠實傳達產品本身，不過度包裝成文創樣板。" },
   en: { title: "Work — Alice Office", eyebrow: "— Portfolio", lead: "The portfolio organised by category — switch topics to browse.", pieces: "pieces", piece: "piece", openSite: "Open the site ↗", back: "← Back to approach", approach: "Approach", emptyA: "The thinking behind this piece isn't written up yet. Feel free to ", emptyLink: "get in touch", emptyB: ".",
-    nextHint: "Keep scrolling for", expandPages: "Show all {n} pages ↓", collapsePages: "Collapse ↑", expand: "Show the full image ↓", collapse: "Collapse ↑", casesName: "Packaging", casesDesc: "Long-form cases that need the full context.", casesPhi: "Packaging has to be completed in one pass — structure, graphics and illustration — for products that must hold up on the shelf, in the hand and on a phone screen.\n\nI work mostly with local brands, cultural products and agricultural specialties, and insist on conveying the product honestly rather than over-packaging it into a cultural-creative template." },
+    nextHint: "Keep scrolling for", expandPages: "Show all {n} pages ↓", collapsePages: "Collapse ↑", before: "Before", after: "After", beforeSub: "first version", afterSub: "current", compare: "Switch before and after", expand: "Show the full image ↓", collapse: "Collapse ↑", casesName: "Packaging", casesDesc: "Long-form cases that need the full context.", casesPhi: "Packaging has to be completed in one pass — structure, graphics and illustration — for products that must hold up on the shelf, in the hand and on a phone screen.\n\nI work mostly with local brands, cultural products and agricultural specialties, and insist on conveying the product honestly rather than over-packaging it into a cultural-creative template." },
 }[lang];
 
 type Tab = {
@@ -139,11 +139,18 @@ tabs.push({
           {t.type === "mixed" && t.images && (
             <div class="case-image-stack">
               {t.images.map((im, ii) => (
-                <figure class="case-image" data-img={`${t.id}-img-${ii}`}>
+                <figure class={`case-image ${im.before ? "has-compare" : ""}`} data-img={`${t.id}-img-${ii}`}>
+                  {im.before && (
+                    <div class="compare-switch" role="group" aria-label={ui.compare}>
+                      <button type="button" data-ver="before" aria-pressed="false"><b>{ui.before}</b><span>{ui.beforeSub}</span></button>
+                      <button type="button" data-ver="after" aria-pressed="true" class="on"><b>{ui.after}</b><span>{ui.afterSub}</span></button>
+                    </div>
+                  )}
                   <div class="frame">
                     {im.src.endsWith(".mp4") || im.src.endsWith(".webm")
                       ? <video src={im.src} data-lazy-video loop muted playsinline preload="none"></video>
-                      : <img src={im.src} alt={im.caption ?? t.name} loading="lazy" decoding="async" />}
+                      : <img src={im.src} data-ver={im.before ? "after" : undefined} alt={im.before ? `${im.caption} — ${ui.after}` : (im.caption ?? t.name)} loading="lazy" decoding="async" />}
+                    {im.before && <img src={im.before} data-ver="before" hidden alt={`${im.caption} — ${ui.before}`} loading="lazy" decoding="async" />}
                   </div>
                   <button type="button" class="case-expand" aria-expanded="false" data-more={ui.expand} data-less={ui.collapse}>{ui.expand}</button>
                   {im.caption && <figcaption>{im.caption}</figcaption>}
@@ -311,6 +318,24 @@ tabs.push({
       buttons.forEach(b => b.addEventListener("click", () => { autoKey = null; dismissedKey = null; setTimeout(queuePhi, 60); }));
       queuePhi();
 
+      // Before / after switch on a piece that has an earlier version
+      document.querySelectorAll(".compare-switch").forEach(sw => {
+        const fig = sw.closest(".case-image");
+        const frame = fig.querySelector(".frame");
+        sw.querySelectorAll("button").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const ver = btn.dataset.ver;
+            sw.querySelectorAll("button").forEach(b => {
+              const on = b === btn;
+              b.classList.toggle("on", on);
+              b.setAttribute("aria-pressed", on ? "true" : "false");
+            });
+            frame.querySelectorAll("img[data-ver]").forEach(im => { im.hidden = im.dataset.ver !== ver; });
+            frame.scrollTop = 0;
+          });
+        });
+      });
+
       // Back button on per-image philosophy
       document.querySelectorAll(".phi-back").forEach(btn => {
         btn.addEventListener("click", () => {
@@ -393,13 +418,16 @@ tabs.push({
         if (!btn || !frame || !media) return;
         const measure = () => {
           if (fig.classList.contains("is-expanded")) return;
-          fig.classList.toggle("is-short", media.offsetHeight <= frame.clientHeight + 2);
+          const shown = frame.querySelector("img:not([hidden]), video") || media;
+          if (!shown.offsetHeight) return; // not laid out yet (hidden tab)
+          fig.classList.toggle("is-short", shown.offsetHeight <= frame.clientHeight + 2);
         };
         media.addEventListener("load", measure);
         window.addEventListener("resize", measure);
         // Images can finish loading while their tab is hidden (height 0) — re-measure
         // whenever the media's rendered size changes, e.g. when the tab is shown.
-        if ("ResizeObserver" in window) new ResizeObserver(measure).observe(media);
+        if ("ResizeObserver" in window) { const ro = new ResizeObserver(measure); frame.querySelectorAll("img, video").forEach(m => ro.observe(m)); }
+        frame.querySelectorAll("img").forEach(m => m.addEventListener("load", measure));
         measure();
         btn.addEventListener("click", (e) => {
           e.stopPropagation();

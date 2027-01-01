@@ -2,6 +2,8 @@ export interface GalleryItem {
   src: string;
   caption?: string;
   note?: string;
+  /** Earlier version of the same piece — shows a before/after switch above the image. */
+  before?: string;
 }
 
 export interface GallerySlide {
@@ -146,8 +148,7 @@ export const categories: GalleryCategory[] = [
       },
     ],
     images: [
-      { src: img("case-stoveguard-v2.webp"), caption: "顧火喵 — 產品官網（現行版）", note: "防乾燒提醒小物「顧火喵」的一頁式官網，給擔心爸媽忘記關火的子女看。\n\n現行版把說服順序重新排過：先用對話喚起共鳴，再用火災成因數據說明問題有多常見，接著才介紹產品怎麼運作。\n\n新增阿嬤的一個下午 Before／After 對話、煎煮炒炸適用情境、四色選擇與早鳥登記表單，常見問題也從 6 題擴充到涵蓋安裝、電池與清潔。" },
-      { src: img("case-stoveguard-v1.webp"), caption: "顧火喵 — 產品官網（初版）", note: "官網的第一版，用來對照迭代前後的差異。\n\n初版的結構是：痛點對話 → 運作原理 → 六項特色 → 與其他方法比較 → 早鳥方案 → 常見問題。\n\n視覺語言在這版就定下來：暖橘與靛藍配色、波浪分段、圓角卡片與插畫人物，讓安全產品看起來親切而不是嚇人。" },
+      { src: img("case-stoveguard-v2.webp"), before: img("case-stoveguard-v1.webp"), caption: "顧火喵 — 產品官網改版", note: "防乾燒提醒小物「顧火喵」的一頁式官網，給擔心爸媽忘記關火的子女看。用圖片上方的按鈕可以切換「修改前」與「修改後」對照。\n\n修改前的結構是：痛點對話 → 運作原理 → 六項特色 → 與其他方法比較 → 早鳥方案 → 常見問題。暖橘與靛藍配色、波浪分段、圓角卡片的視覺語言在這版就定下來。\n\n修改後把說服順序重新排過：先用對話喚起共鳴，再用火災成因數據說明問題有多常見，接著才介紹產品怎麼運作。\n\n新增阿嬤的一個下午 Before／After 對話、煎煮炒炸適用情境、四色選擇與早鳥登記表單，常見問題也從 6 題擴充到涵蓋安裝、電池與清潔。" },
       { src: img("case-golf.avif"), caption: "時時夠夫 — 場地預約系統 Venue Booking System", note: "預約系統的會員端與後台一次規劃 — 從會員介面、預約流程到管理後台都同步設計。重點是讓「要預約」這件事的步驟最少、選擇最清楚。" },
       { src: img("case-charging.avif"), caption: "汽機車充電站 — 預約充電系統 Pre-View", note: "從 HMI 介面、ZALO mini APP 到後台運維，覆蓋整套使用情境。色彩採用科技藍紫，傳達「精準、可靠」的設備感。" },
     ],
