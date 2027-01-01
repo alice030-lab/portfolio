@@ -101,6 +101,12 @@ export const dataEn: Record<string, string> = {
   "uslink — Discovery 探索頁": "uslink — Discovery Page",
   "揪夥旅遊與技能交換社群平台的探索頁面 — 分類瀏覽、搜尋、即時互動。":
     "The discovery page of a travel-group and skill-swap community platform — category browsing, search and real-time interaction.",
+  "顧火喵 — 產品官網（現行版）": "StoveGuard Cat — Product Website (Current)",
+  "防乾燒提醒小物「顧火喵」的一頁式官網，給擔心爸媽忘記關火的子女看。\n\n現行版把說服順序重新排過：先用對話喚起共鳴，再用火災成因數據說明問題有多常見，接著才介紹產品怎麼運作。\n\n新增阿嬤的一個下午 Before／After 對話、煎煮炒炸適用情境、四色選擇與早鳥登記表單，常見問題也從 6 題擴充到涵蓋安裝、電池與清潔。":
+    "A one-page site for 顧火喵, a small boil-dry alert for the stove, written for adult children who worry their parents will forget to turn off the gas.\n\nThe current version reorders the argument: familiar family quotes first, then fire-cause statistics to show how common the problem is, and only then how the product works.\n\nIt adds a before/after chat of one afternoon at grandma's, the cooking styles it covers, four colour options and an early-bird sign-up form, and grows the FAQ from 6 questions to cover mounting, batteries and cleaning.",
+  "顧火喵 — 產品官網（初版）": "StoveGuard Cat — Product Website (First Version)",
+  "官網的第一版，用來對照迭代前後的差異。\n\n初版的結構是：痛點對話 → 運作原理 → 六項特色 → 與其他方法比較 → 早鳥方案 → 常見問題。\n\n視覺語言在這版就定下來：暖橘與靛藍配色、波浪分段、圓角卡片與插畫人物，讓安全產品看起來親切而不是嚇人。":
+    "The first version of the site, kept here to show the iteration.\n\nIts structure: pain-point quotes → how it works → six features → comparison with other methods → early-bird plans → FAQ.\n\nThe visual language was set here: warm orange with indigo, wave-shaped section breaks, rounded cards and illustrated characters, so a safety product feels friendly rather than alarming.",
   "時時夠夫 — 場地預約系統 Venue Booking System": "時時夠夫 — Golf Venue Booking System",
   "預約系統的會員端與後台一次規劃 — 從會員介面、預約流程到管理後台都同步設計。重點是讓「要預約」這件事的步驟最少、選擇最清楚。":
     "Member side and back-end of a booking system planned together — member interface, booking flow and admin back-end designed in sync. The point is to make booking take the fewest steps with the clearest choices.",

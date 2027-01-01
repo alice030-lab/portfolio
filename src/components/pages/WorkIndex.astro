@@ -297,7 +297,7 @@ tabs.push({
         }
         const mid = window.innerHeight / 2;
         let key = null;
-        pane.querySelectorAll(".demo-card[data-img]").forEach(c => {
+        pane.querySelectorAll(".demo-card[data-img], .case-image[data-img]").forEach(c => {
           const r = c.getBoundingClientRect();
           if (r.top < mid && r.bottom > mid) key = c.getAttribute("data-img");
         });
@@ -473,8 +473,21 @@ tabs.push({
 
       const hash = window.location.hash.replace("#", "");
       if (hash) {
-        const btn = document.querySelector(`.vtab[data-tab="${hash}"]`);
+        // "#uiux" opens a tab; "#uiux-img-0" / "#uiux-demo-1" opens the tab and goes to that piece.
+        const m = hash.match(/^(.+)-(?:img|demo)-\d+$/);
+        const btn = document.querySelector(`.vtab[data-tab="${m ? m[1] : hash}"]`);
         if (btn) btn.click();
+        const piece = m && document.querySelector(`[data-img="${hash}"]`);
+        if (piece) {
+          const go = () => {
+            const y = piece.getBoundingClientRect().top + window.scrollY - headerH() - 76;
+            window.scrollTo({ top: Math.max(0, y), behavior: "instant" });
+            showPhi(hash);
+            autoKey = hash;
+          };
+          go();
+          window.addEventListener("load", go, { once: true });
+        }
       }
     })();
   </script>
