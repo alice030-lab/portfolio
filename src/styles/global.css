@@ -780,7 +780,15 @@ em, .italic { font-style: italic; font-weight: 500; }
   padding: 12px 16px;
   border-bottom: var(--hair);
   background: var(--cream);
+  /* stays on screen while the long image scrolls underneath */
+  position: sticky;
+  top: calc(var(--header-off, 72px) + var(--tabs-off, 0px));
+  z-index: 6;
+  transition: top 0.32s ease;
 }
+/* overflow:hidden would make the card its own scroll box and break the sticky bar */
+.case-image.has-compare { overflow: clip; }
+.case-image.has-compare:hover { transform: none; box-shadow: var(--shadow-soft); }
 .compare-switch button {
   display: inline-flex; align-items: baseline; gap: 8px;
   padding: 9px 18px; min-height: 40px;
@@ -790,7 +798,6 @@ em, .italic { font-style: italic; font-weight: 500; }
   transition: background 0.2s ease, color 0.2s ease;
 }
 .compare-switch button b { font-weight: 600; }
-.compare-switch button span { font-size: 12px; opacity: 0.65; }
 .compare-switch button.on { background: var(--ink); color: var(--cream); }
 .compare-switch button:not(.on):hover { background: rgba(26, 26, 26, 0.08); }
 .compare-switch button:focus-visible { outline: 2px solid var(--rose-deep); outline-offset: 2px; }
@@ -2061,13 +2068,14 @@ em, .italic { font-style: italic; font-weight: 500; }
   .work-tabs-vertical {
     position: sticky;
     top: calc(var(--header-off, 72px) - 1px);
-    transition: top 0.32s ease;
+    transition: top 0.32s ease, transform 0.32s ease;
     z-index: 20;
     background: rgba(251, 250, 245, 0.94);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
   }
   .case-image, .demo-card { scroll-margin-top: calc(var(--header-h, 72px) + 68px); }
+  .work-tabs-vertical.is-tucked { transform: translateY(-110%); }
 }
 
 @media (max-width: 760px) {

@@ -9,9 +9,9 @@ const categories = localize(categoriesZh, lang);
 const L = (p: string) => href(lang, p);
 const ui = {
   zh: { title: "作品 — Alice Office", eyebrow: "— 作品集", lead: "分類整理的作品集，依主題切換瀏覽。", pieces: "件", piece: "件", openSite: "連到網站查看 ↗", back: "← 返回 作品理念", approach: "作品理念", emptyA: "這件作品的詳細思考還沒整理上來。歡迎直接", emptyLink: "聊聊看", emptyB: "。",
-    nextHint: "繼續往下滑，接著看", expandPages: "展開全部 {n} 頁 ↓", collapsePages: "收合 ↑", before: "修改前", after: "修改後", beforeSub: "初版", afterSub: "現行版", compare: "切換修改前後", expand: "展開完整長圖 ↓", collapse: "收合長圖 ↑", casesName: "包裝設計", casesDesc: "需要完整脈絡說明的長篇案例。", casesPhi: "包裝設計需要從結構、平面到插畫一次完成 — 在貨架上、手中、與手機螢幕上都站得住的產品而做。\n\n擅長處理在地品牌、文創、農特產類案件，強調誠實傳達產品本身，不過度包裝成文創樣板。" },
+    nextHint: "繼續往下滑，接著看", expandPages: "展開全部 {n} 頁 ↓", collapsePages: "收合 ↑", before: "修改前", after: "修改後", compare: "切換修改前後", expand: "展開完整長圖 ↓", collapse: "收合長圖 ↑", casesName: "包裝設計", casesDesc: "需要完整脈絡說明的長篇案例。", casesPhi: "包裝設計需要從結構、平面到插畫一次完成 — 在貨架上、手中、與手機螢幕上都站得住的產品而做。\n\n擅長處理在地品牌、文創、農特產類案件，強調誠實傳達產品本身，不過度包裝成文創樣板。" },
   en: { title: "Work — Alice Office", eyebrow: "— Portfolio", lead: "The portfolio organised by category — switch topics to browse.", pieces: "pieces", piece: "piece", openSite: "Open the site ↗", back: "← Back to approach", approach: "Approach", emptyA: "The thinking behind this piece isn't written up yet. Feel free to ", emptyLink: "get in touch", emptyB: ".",
-    nextHint: "Keep scrolling for", expandPages: "Show all {n} pages ↓", collapsePages: "Collapse ↑", before: "Before", after: "After", beforeSub: "first version", afterSub: "current", compare: "Switch before and after", expand: "Show the full image ↓", collapse: "Collapse ↑", casesName: "Packaging", casesDesc: "Long-form cases that need the full context.", casesPhi: "Packaging has to be completed in one pass — structure, graphics and illustration — for products that must hold up on the shelf, in the hand and on a phone screen.\n\nI work mostly with local brands, cultural products and agricultural specialties, and insist on conveying the product honestly rather than over-packaging it into a cultural-creative template." },
+    nextHint: "Keep scrolling for", expandPages: "Show all {n} pages ↓", collapsePages: "Collapse ↑", before: "Before", after: "After", compare: "Switch before and after", expand: "Show the full image ↓", collapse: "Collapse ↑", casesName: "Packaging", casesDesc: "Long-form cases that need the full context.", casesPhi: "Packaging has to be completed in one pass — structure, graphics and illustration — for products that must hold up on the shelf, in the hand and on a phone screen.\n\nI work mostly with local brands, cultural products and agricultural specialties, and insist on conveying the product honestly rather than over-packaging it into a cultural-creative template." },
 }[lang];
 
 type Tab = {
@@ -142,8 +142,8 @@ tabs.push({
                 <figure class={`case-image ${im.before ? "has-compare" : ""}`} data-img={`${t.id}-img-${ii}`}>
                   {im.before && (
                     <div class="compare-switch" role="group" aria-label={ui.compare}>
-                      <button type="button" data-ver="before" aria-pressed="false"><b>{ui.before}</b><span>{ui.beforeSub}</span></button>
-                      <button type="button" data-ver="after" aria-pressed="true" class="on"><b>{ui.after}</b><span>{ui.afterSub}</span></button>
+                      <button type="button" data-ver="before" aria-pressed="false"><b>{ui.before}</b></button>
+                      <button type="button" data-ver="after" aria-pressed="true" class="on"><b>{ui.after}</b></button>
                     </div>
                   )}
                   <div class="frame">
@@ -317,6 +317,27 @@ tabs.push({
       window.addEventListener("resize", queuePhi);
       buttons.forEach(b => b.addEventListener("click", () => { autoKey = null; dismissedKey = null; setTimeout(queuePhi, 60); }));
       queuePhi();
+
+      // Phone / tablet: the category bar tucks away with the header on the way down
+      // and comes back on the way up. --tabs-off tells sticky things below how much
+      // room the bar is taking right now.
+      (function () {
+        const root = document.documentElement;
+        const bar = document.querySelector(".work-tabs-vertical");
+        const layout = document.querySelector(".work-layout");
+        if (!bar || !layout) return;
+        const narrow = window.matchMedia("(max-width: 899px)");
+        const sync = () => {
+          const stuck = narrow.matches && layout.getBoundingClientRect().top < 1;
+          const hide = stuck && root.classList.contains("header-hidden");
+          bar.classList.toggle("is-tucked", hide);
+          root.style.setProperty("--tabs-off", narrow.matches && stuck && !hide ? bar.offsetHeight + "px" : "0px");
+        };
+        new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ["class"] });
+        window.addEventListener("scroll", sync, { passive: true });
+        window.addEventListener("resize", sync);
+        sync();
+      })();
 
       // Before / after switch on a piece that has an earlier version
       document.querySelectorAll(".compare-switch").forEach(sw => {
